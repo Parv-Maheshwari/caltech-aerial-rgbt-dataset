@@ -1,0 +1,3 @@
+/ocean/projects/cis220039p/mdt2/shared/CART/bag_files/2023-03-22-08-44-31/stereo_rectified/thermal_color/eo/image-00000.png
+/ocean/projects/cis220039p/mdt2/shared/CART/bag_files/2023-03-22-08-44-31/stereo_rectified/thermal_color/eo/image-00060.png
+/ocean/projects/cis220039p/mdt2/shared/CART/bag_files/2023-03-22-08-44-31/stereo_rectified/thermal_color/eo/image-00120.png

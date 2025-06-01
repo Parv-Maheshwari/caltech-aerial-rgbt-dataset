@@ -1,0 +1,2 @@
+/ocean/projects/cis220039p/mdt2/shared/CART/labeled_thermal_singles/2023-03-XX_Duck/ONR_2023-03-22-08-44-31/thermal8/pair-00000.png
+/ocean/projects/cis220039p/mdt2/shared/CART/labeled_thermal_singles/2023-03-XX_Duck/ONR_2023-03-22-08-44-31/thermal8/pair-00121.png

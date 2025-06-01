@@ -15,27 +15,30 @@ def synchronize_df(thermal_sync_csv, mono_sync_csv, color_sync_csv):
     sync_df = pd.read_csv(thermal_sync_csv)
     sync_df.rename(columns={'filename': 'thermal_filepath'}, inplace=True)
 
-    mono_df = pd.read_csv(mono_sync_csv)
-    mono_df.rename(columns={'filename': 'mono_filepath'}, inplace=True)
-    sync_df = pd.merge_asof(
-        sync_df,
-        mono_df,
-        left_on='Time',
-        right_on='Time',
-        direction="nearest",
-        tolerance=1 / 60
-    )
-
-    color_df = pd.read_csv(color_sync_csv)
-    color_df.rename(columns={'filename': 'color_filepath'}, inplace=True)
-    sync_df = pd.merge_asof(
-        sync_df,
-        color_df,
-        left_on='Time',
-        right_on='Time',
-        direction="nearest",
-        tolerance=1 / 60
-    )
+    if os.path.exists(mono_sync_csv):
+        mono_df = pd.read_csv(mono_sync_csv)
+        if not mono_df.empty:
+            mono_df.rename(columns={'filename': 'mono_filepath'}, inplace=True)
+            sync_df = pd.merge_asof(
+                sync_df,
+                mono_df,
+                left_on='Time',
+                right_on='Time',
+                direction="nearest",
+                tolerance=1 / 60
+            )
+    if os.path.exists(color_sync_csv):
+        color_df = pd.read_csv(color_sync_csv)
+        if not color_df.empty:
+            color_df.rename(columns={'filename': 'color_filepath'}, inplace=True)
+            sync_df = pd.merge_asof(
+                sync_df,
+                color_df,
+                left_on='Time',
+                right_on='Time',
+                direction="nearest",
+                tolerance=1 / 60
+            )
     return sync_df
 
 
@@ -124,11 +127,12 @@ def stereo_rectify_df(data_dir, sync_df, thermal_mono_10x10_calib_yaml, color_th
         # print(f'Processing {thermal_img_path}')
 
         # Do a null check on the filepaths
-        if type(row['mono_filepath']) == str:
+
+        if 'mono_filepath' in row and type(row['mono_filepath']) == str:
             mono_img_path = os.path.join(data_dir, '/'.join(row['mono_filepath'].split('/')[1:]))
             stereo_rectify_helper(sr_thermal_mono, thermal_img_path, mono_img_path,
                                   'thermal_mono', output_dir, rotate180)
-        if type(row['color_filepath']) == str:
+        if 'color_filepath' in row and type(row['color_filepath']) == str:
             color_img_path = os.path.join(data_dir, '/'.join(row['color_filepath'].split('/')[1:]))
             stereo_rectify_helper(sr_color_thermal, thermal_img_path, color_img_path,
                                   'thermal_color', output_dir, rotate180)
