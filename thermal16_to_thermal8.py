@@ -78,7 +78,7 @@ if __name__ == '__main__':
 
     parser = argparse.ArgumentParser()
     parser.add_argument('--data_dir', type=str, required=True, help='Must contain data_dir/traj/csv/*.csv')
-    parser.add_argument('--sequence_txt', type=str, required=True)
+    parser.add_argument('--sequence_yaml', type=str, required=True)
     parser.add_argument('--rotate180', action='store_true')
 
     # parser.add_argument('--output_dir', type=str, required=True)
@@ -86,7 +86,7 @@ if __name__ == '__main__':
     print(args)
 
 
-    traj_list = yaml.safe_load(open(args.sequence_txt, 'r'))['traj_list']
+    traj_list = yaml.safe_load(open(args.sequence_yaml, 'r'))['traj_list']
 
     for traj, traj_info in traj_list.items():
         if 'thermal_only' in traj_info and traj_info['thermal_only']:

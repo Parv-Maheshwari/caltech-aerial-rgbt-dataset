@@ -78,19 +78,19 @@ traj_list:
     2022-05-15-06-14-42:
         gps: True  # ColoradoRiver
         segmentation_path: '/ocean/projects/cis220039p/mdt2/shared/CART/labeled_thermal_singles/2022-05-15_ColoradoRiver/flight2'
-        zone: 11        
+        zone: 11 
     2022-05-15-06-26-50:
         gps: True  # ColoradoRiver
         segmentation_path: '/ocean/projects/cis220039p/mdt2/shared/CART/labeled_thermal_singles/2022-05-15_ColoradoRiver/flight3'
-        zone: 11  
+        zone: 11
     2022-05-15-06-39-43:
         gps: True  # ColoradoRiver
         segmentation_path: '/ocean/projects/cis220039p/mdt2/shared/CART/labeled_thermal_singles/2022-05-15_ColoradoRiver/flight4'
-        zone: 11  
+        zone: 11
     2022-07-26-10-39-11:
         gps: True  # NorthField - campus - no segmenattion labels
         segmentation_path: ''
-        zone: 11  
+        zone: 11
     2022-07-26-10-50-52:
         gps: True  # NorthField - campus - no segmenattion labels
         segmentation_path: ''
@@ -111,56 +111,70 @@ traj_list:
         segmentation_path: ''        
         gps: True  # NorthField - campus - no segmenattion labels
         zone: 11
+        rotate_180: True  # NorthField data is rotated 180 degrees
     2022-10-06-12-59-02:
         gps: True  # NorthField - campus - no segmenattion labels
         thermal_only: True
         segmentation_path: ''
         zone: 11
+        rotate_180: True  # NorthField data is rotated 180 degrees
     2022-10-06-13-11-26:
         gps: True  # NorthField - campus - no segmenattion labels
         segmentation_path: ''
         zone: 11
+        rotate_180: True  # NorthField data is rotated 180 degrees
     2022-12-20-11-40-28:
         gps: True  # CastaicLake
         segmentation_path: '/ocean/projects/cis220039p/mdt2/shared/CART/labeled_thermal_singles/2022-12-20_Castaic_Lake/flight1'
         zone: 11
+        rotate_180: True  # CastaicLake data is rotated 180 degrees
     2022-12-20-12-16-02:
         gps: True  # CastaicLake
         segmentation_path: '/ocean/projects/cis220039p/mdt2/shared/CART/labeled_thermal_singles/2022-12-20_Castaic_Lake/flight2'
         zone: 11
+        rotate_180: True  # CastaicLake data is rotated 180 degrees
     2022-12-20-12-48-59:
         gps: True  # CastaicLake
         segmentation_path: '/ocean/projects/cis220039p/mdt2/shared/CART/labeled_thermal_singles/2022-12-20_Castaic_Lake/flight3'
         zone: 11
+        rotate_180: True  # CastaicLake data is rotated 180 degrees
     2022-12-20-13-37-37:
         gps: True  # CastaicLake
         segmentation_path: '/ocean/projects/cis220039p/mdt2/shared/CART/labeled_thermal_singles/2022-12-20_Castaic_Lake/flight4'
         zone: 11
+        rotate_180: True  # CastaicLake data is rotated 180 degrees
     2023-03-21-09-59-39:
         gps: True  # Duck
         segmentation_path: '/ocean/projects/cis220039p/mdt2/shared/CART/labeled_thermal_singles/2023-03-XX_Duck/ONR_2023-03-21-09-59-39'
         zone: 18
+        rotate_180: True  # Duck data is rotated 180 degrees
     2023-03-21-14-06-04:
         gps: True  # Duck
         segmentation_path: '/ocean/projects/cis220039p/mdt2/shared/CART/labeled_thermal_singles/2023-03-XX_Duck/ONR_2023-03-21-14-06-04'
         zone: 18
+        rotate_180: True  # Duck data is rotated 180 degrees
     2023-03-21-18-20-21:
         gps: True  # Duck
         segmentation_path: '/ocean/projects/cis220039p/mdt2/shared/CART/labeled_thermal_singles/2023-03-XX_Duck/ONR_2023-03-21-18-20-21'
         zone: 18
+        rotate_180: True  # Duck data is rotated 180 degrees
     2023-03-21-19-55-11:
         gps: True  # Duck
         segmentation_path: '/ocean/projects/cis220039p/mdt2/shared/CART/labeled_thermal_singles/2023-03-XX_Duck/ONR_2023-03-21-19-55-11'
         zone: 18
+        rotate_180: True  # Duck data is rotated 180 degrees
     2023-03-22-08-44-31:
         gps: True  # Duck
         segmentation_path: '/ocean/projects/cis220039p/mdt2/shared/CART/labeled_thermal_singles/2023-03-XX_Duck/ONR_2023-03-22-08-44-31'
         zone: 18
+        # rotate_180: True  # Duck data is rotated 180 degrees
     2023-03-22-14-31-06:
         gps: True  # Duck
         segmentation_path: '/ocean/projects/cis220039p/mdt2/shared/CART/labeled_thermal_singles/2023-03-XX_Duck/ONR_2023-03-22-14-31-06'
         zone: 18
+        rotate_180: True  # Duck data is rotated 180 degrees
     2023-03-22-14-41-46:
         gps: True  # Duck
         segmentation_path: '/ocean/projects/cis220039p/mdt2/shared/CART/labeled_thermal_singles/2023-03-XX_Duck/ONR_2023-03-22-14-41-46'
         zone: 18
+        rotate_180: True  # Duck data is rotated 180 degrees

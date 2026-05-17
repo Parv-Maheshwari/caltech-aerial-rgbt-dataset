@@ -4,6 +4,7 @@ import glob
 from natsort import natsorted
 import yaml
 from tqdm import tqdm
+import cv2
 def extract_frame_number(filename):
     # Extract the frame number from the filename
     # Assuming the filename format is like "image_color-00001.jpg"
@@ -40,6 +41,18 @@ def subsample_paths(image_paths, target_rate):
     # return final_list
     return image_paths[::target_rate]
 
+def readable_path(images_list):
+    new_list = []
+    for i, path in enumerate(images_list):
+        if not os.path.exists(path):
+            print(f"Warning: Path {path} does not exist. Skipping.")
+            continue
+        try:
+            img = cv2.imread(path)
+            new_list.append(path)
+        except Exception as e:
+            print(f"Error reading {path}: {e}")
+    return new_list
 
 
 def process_traj(traj, root_dir, meta_dir, output_dir, sync_rate, gps_available, start_idx, end_idx, modality="thermal",stereo=True,seg_path=None):
@@ -76,6 +89,7 @@ def process_traj(traj, root_dir, meta_dir, output_dir, sync_rate, gps_available,
             img_excludes.update(range(end_idx+1, len(img_all)))
 
     img_final = [p for p in img_sub_60 if extract_frame_number(p.split("/")[-1]) not in img_excludes]
+    img_final = readable_path(img_final)
     img_out_path = os.path.join(output_dir, f"{traj}_{modality}_frame_list.txt")
 
     with open(img_out_path, "w") as f:
@@ -101,6 +115,7 @@ def process_traj(traj, root_dir, meta_dir, output_dir, sync_rate, gps_available,
             final_seg_mask_list.append(p)
 
         seg_file_out_path = os.path.join(output_dir, f"{traj}_{modality}_segmentation_frame_list.txt")
+        final_seg_mask_list = readable_path(final_seg_mask_list)
         with open(seg_file_out_path, "w") as f:
             f.write("\n".join(final_seg_mask_list) + "\n")
         thermal_seg_pair = []
@@ -109,6 +124,7 @@ def process_traj(traj, root_dir, meta_dir, output_dir, sync_rate, gps_available,
             
             thermal_seg_pair.append(os.path.join(seg_path,"thermal8", base_name))
         img_out_seg_pair_path = os.path.join(output_dir, f"{traj}_{modality}_frame_list_seg_pair.txt")
+        thermal_seg_pair = readable_path(thermal_seg_pair)
         with open(img_out_seg_pair_path, "w") as f:
             f.write("\n".join(thermal_seg_pair) + "\n")
     return len(img_final)
