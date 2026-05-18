@@ -64,10 +64,20 @@ def main():
     parser.add_argument("--yaml_file", type=str, default="trajectories.yaml", help="Path to YAML file with trajectory config")
     parser.add_argument("--root_dir", type=str, default="/ocean/projects/cis220039p/mdt2/shared/CART/bag_files", help="Root directory containing trajectories")
     parser.add_argument("--num_workers", type=int, default=None, help="Number of parallel workers for image rotation")
+    parser.add_argument("--only_traj", type=str, default=None,
+                        help="If set, only process this single trajectory. Skips silently if "
+                             "the named trajectory is not flagged with rotate_180 in YAML "
+                             "(matches the batch-mode filter semantics).")
     args = parser.parse_args()
 
     traj_config = load_yaml(args.yaml_file)
     rotate_trajs = get_trajectories_to_rotate(traj_config)
+
+    if args.only_traj is not None:
+        if args.only_traj not in rotate_trajs:
+            print(f"Trajectory {args.only_traj} is not flagged for rotation in YAML; skipping.")
+            return
+        rotate_trajs = {args.only_traj: rotate_trajs[args.only_traj]}
 
     print(f"Found {len(rotate_trajs)} trajectories to rotate:")
 

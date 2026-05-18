@@ -80,9 +80,19 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--root_dir", type=str, default="/ocean/projects/cis220039p/mdt2/shared/CART/bag_files", help="Root directory with trajectory folders.")
     parser.add_argument("--trajectory_file", type=str, default="trajectories.yaml", help="YAML file listing trajectory names and UTM zones.")
+    parser.add_argument("--only_traj", type=str, default=None,
+                        help="If set, only process this single trajectory. Still respects "
+                             "the gps_available flag — skips silently if the trajectory has "
+                             "no GPS or is not in the YAML.")
     args = parser.parse_args()
 
     trajs_dict = read_trajectory_list(args.trajectory_file)
+
+    if args.only_traj is not None:
+        if args.only_traj not in trajs_dict:
+            print(f"Trajectory {args.only_traj} not in {args.trajectory_file}; skipping.")
+            return
+        trajs_dict = {args.only_traj: trajs_dict[args.only_traj]}
 
     for traj_name in tqdm(trajs_dict.keys()):
         traj_meta = trajs_dict[traj_name]
