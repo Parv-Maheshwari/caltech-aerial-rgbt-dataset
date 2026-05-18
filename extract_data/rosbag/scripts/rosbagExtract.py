@@ -118,8 +118,10 @@ EMPTY = ''
 # count index formats
 COUNT = '{:3d}/{:3d} | {}'
 
-# Run in parallel?
-RUN_IN_PARALLEL = False
+# Run in parallel? Default is now CLI-controlled via ROSBAG_PARALLEL env var
+# (set to "1", "true", or "yes" to enable). Falls back to False if unset, so
+# the historical default behavior is preserved.
+RUN_IN_PARALLEL = os.environ.get("ROSBAG_PARALLEL", "").lower() in ("1", "true", "yes")
 
 # If we have an arg, override the root_directory variable
 parser = argparse.ArgumentParser()

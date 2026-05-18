@@ -153,6 +153,11 @@ if __name__ == '__main__':
                         default='calibrations/color_thermal_10x10_calib.yaml')
 
     parser.add_argument('--output_dir', type=str, required=True)
+    parser.add_argument('--n_jobs', type=int, default=8,
+                        help='Number of joblib workers to split sync_df rows across. '
+                             'Default 8 — good balance for a 48-core host running multiple '
+                             'rectify containers in parallel. Set to 1 for the historical '
+                             'single-threaded behavior.')
     args = parser.parse_args()
     print(args)
 
@@ -166,8 +171,7 @@ if __name__ == '__main__':
     # stereo_rectify_df(args.data_dir, sync_df, args.thermal_mono_calib_yaml,
     #                   args.color_thermal_calib_yaml, args.output_dir, rotate180=args.rotate180)
 
-    n_jobs = 1
-    results = Parallel(n_jobs=n_jobs)(delayed(stereo_rectify_df)(
+    results = Parallel(n_jobs=args.n_jobs)(delayed(stereo_rectify_df)(
         args.data_dir,
         df,
         args.thermal_mono_calib_yaml,
@@ -175,5 +179,5 @@ if __name__ == '__main__':
         args.output_dir,
         rotate180=args.rotate180
     )
-        for df in np.array_split(sync_df, n_jobs)
+        for df in np.array_split(sync_df, args.n_jobs)
     )
