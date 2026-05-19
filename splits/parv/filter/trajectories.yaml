@@ -75,18 +75,22 @@ traj_list:
         gps: True  # ColoradoRiver
         segmentation_path: '/ocean/projects/cis220039p/mdt2/shared/CART/labeled_thermal_singles/2022-05-15_ColoradoRiver/flight1'
         zone: 11
+        rotate_180: True  # ColoradoRiver data is rotated 180 degrees
     2022-05-15-06-14-42:
         gps: True  # ColoradoRiver
         segmentation_path: '/ocean/projects/cis220039p/mdt2/shared/CART/labeled_thermal_singles/2022-05-15_ColoradoRiver/flight2'
-        zone: 11 
+        zone: 11
+        rotate_180: True  # ColoradoRiver data is rotated 180 degrees
     2022-05-15-06-26-50:
         gps: True  # ColoradoRiver
         segmentation_path: '/ocean/projects/cis220039p/mdt2/shared/CART/labeled_thermal_singles/2022-05-15_ColoradoRiver/flight3'
         zone: 11
+        rotate_180: True  # ColoradoRiver data is rotated 180 degrees
     2022-05-15-06-39-43:
         gps: True  # ColoradoRiver
         segmentation_path: '/ocean/projects/cis220039p/mdt2/shared/CART/labeled_thermal_singles/2022-05-15_ColoradoRiver/flight4'
         zone: 11
+        rotate_180: True  # ColoradoRiver data is rotated 180 degrees
     2022-07-26-10-39-11:
         gps: True  # NorthField - campus - no segmenattion labels
         segmentation_path: ''
